@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Randomizer Wheel</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>Randomizer Wheel</h1>
+            <p class="subtitle">Enter participants and spin the wheel to pick a winner!</p>
+        </header>
+
+        <main>
+            <div class="container">
+                <section class="panel panel-participants" aria-label="Participant management">
+                    <div class="participant-input-row">
+                        <input
+                            type="text"
+                            id="participant-input"
+                            placeholder="Enter name..."
+                            maxlength="30"
+                            aria-label="Participant name"
+                        >
+                        <button id="add-btn" class="btn btn-primary">Add</button>
+                    </div>
+                    <ul id="participant-list" class="participant-list" role="list" aria-label="Participants"></ul>
+                    <div class="participant-actions">
+                        <span id="participant-count">0 participants</span>
+                        <button id="clear-btn" class="btn btn-secondary">Clear All</button>
+                    </div>
+                </section>
+
+                <section class="panel panel-wheel" aria-label="Spinning wheel">
+                    <div class="wheel-container">
+                        <div class="wheel-pointer" aria-hidden="true"></div>
+                        <canvas id="wheel-canvas" role="img" aria-label="Prize wheel"></canvas>
+                    </div>
+                    <button id="spin-btn" class="btn btn-spin">SPIN THE WHEEL</button>
+                    <div id="error-message" class="error-message hidden" role="alert"></div>
+                </section>
+
+                <section class="panel panel-winner" aria-label="Winner display">
+                    <h2>Winner</h2>
+                    <div id="winner-display" class="winner-display">
+                        <span class="winner-placeholder">Spin to pick a winner</span>
+                    </div>
+                    <div id="winner-celebration" class="winner-celebration hidden" aria-hidden="true"></div>
+                </section>
+            </div>
+        </main>
+
+        <div id="loading-overlay" class="loading-overlay hidden" aria-live="polite">
+            <div class="spinner"></div>
+            <p>Picking a winner...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

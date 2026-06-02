@@ -28,3 +28,7 @@ Thumbs.db
 
 # Environment
 .env
+
+# Frontend
+node_modules/
+frontend/coverage/

@@ -53,6 +53,18 @@ def test_pick_winner_single_participant():
     assert data["winner_index"] == 0
 
 
+def test_cors_headers_present():
+    response = client.options(
+        "/api/pick-winner",
+        headers={
+            "Origin": "http://localhost:5500",
+            "Access-Control-Request-Method": "POST",
+        },
+    )
+    assert response.status_code in (200, 405)
+    assert "access-control-allow-origin" in response.headers
+
+
 def test_pick_winner_randomness():
     participants = ["Alice", "Bob", "Clara", "Diana", "Eve"]
     winners = set()
